@@ -83,11 +83,20 @@ const DEFAULT_LAYOUT = {
   ADDRESS_Y: 468,
   ADDRESS_SPACING: 41,
   ADDRESS_FONT_SIZE: 28,
-  ADDRESS_MAX_WIDTH: 215
+  ADDRESS_MAX_WIDTH: 215,
+  // Long poems: AUTO_FIT, a TITLE or COLUMNS: 2 shrinks the whole message evenly to fit
+  // MESSAGE_MAX_WIDTH x MESSAGE_MAX_HEIGHT. Use "" for a stanza break and **words** for bold.
+  AUTO_FIT: false,
+  MESSAGE_MAX_HEIGHT: 366,
+  COLUMNS: 1,                          // 1 or 2
+  COLUMN_GAP: 30,
+  TITLE_SIZE: 32,
+  STANZA_GAP: 0.6                      // height of a stanza break, in lines
 };
 // To change the layout of one card, add a LAYOUT object to its RECIPIENTS entry
 // with only the values that differ, e.g.  LAYOUT: { MESSAGE_Y: 300, FONT_SIZE: 20 }
 const LAYOUT = { ...DEFAULT_LAYOUT, ...RECIPIENTS[RECIPIENT].LAYOUT };
+const TITLE = RECIPIENTS[RECIPIENT].TITLE;  // optional heading above the message
  
 /* ========== PRINT ========== */
 const PRINT_WIDTH_MM = 140;            // height follows at 4:3 (140 x 105 mm)
@@ -105,16 +114,65 @@ button{display:block;margin:12px auto;padding:10px 22px;font-size:16px;cursor:po
 const NS="http://www.w3.org/2000/svg", card=document.getElementById("card");
 function add(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);card.appendChild(e);return e}
 add("image",{href:BG_IMAGE,width:1152,height:864,preserveAspectRatio:"xMidYMid slice"});
+function text(s,attrs){
+  const t=add("text",{fill:TEXT_COLOR,...attrs});
+  if(!s.includes("**")){t.textContent=s;return t}
+  s.split("**").forEach((part,i)=>{
+    if(!part)return;
+    const span=document.createElementNS(NS,"tspan");
+    if(i%2)span.setAttribute("font-weight",700);
+    span.textContent=part;
+    t.appendChild(span);
+  });
+  return t;
+}
 function write(lines,x,y,gap,size,max){
   lines.forEach((s,i)=>{
-    const t=add("text",{x:x,y:y+i*gap,"font-size":size,fill:TEXT_COLOR});
-    t.textContent=s;
+    const t=text(s,{x:x,y:y+i*gap,"font-size":size});
     const w=t.getComputedTextLength();
     if(w>max)t.setAttribute("font-size",size*max/w);
   });
 }
+function writeFitted(lines,title){
+  const size=LAYOUT.FONT_SIZE, gap=LAYOUT.LINE_SPACING, maxWidth=LAYOUT.MESSAGE_MAX_WIDTH;
+  const two=LAYOUT.COLUMNS===2, colGap=two?LAYOUT.COLUMN_GAP:0, colWidth=two?(maxWidth-colGap)/2:maxWidth;
+  const trim=a=>{while(a[0]==="")a.shift();while(a[a.length-1]==="")a.pop();return a};
+  const offsets=col=>{let y=0;return col.map(s=>{const at=y;y+=s===""?gap*LAYOUT.STANZA_GAP:gap;return at})};
+  const depth=col=>offsets(col).pop()||0;
+  const all=trim([...lines]);
+  let columns=[all];
+  if(two&&all.length>1){
+    // split at the stanza break (or, with none, the line) that best balances the columns
+    let points=all.map((s,i)=>s===""?i:0).filter(i=>i);
+    if(!points.length)points=all.map((s,i)=>i).slice(1);
+    const splits=points.map(i=>[trim(all.slice(0,i)),trim(all.slice(i))]);
+    const tallest=cols=>Math.max(...cols.map(depth));
+    columns=splits.reduce((best,cols)=>tallest(cols)<tallest(best)?cols:best);
+  }
+  const bodyTop=title?LAYOUT.TITLE_SIZE+gap:size;
+  let scale=Math.min(1,LAYOUT.MESSAGE_MAX_HEIGHT/(bodyTop+Math.max(...columns.map(depth))+size*0.4));
+  // draw at full size to measure, then apply one scale to everything
+  const items=[];
+  function place(s,x,dy,fontSize,max,attrs){
+    const el=text(s,{x:x,"font-size":fontSize,...attrs});
+    const w=el.getComputedTextLength();
+    if(w>max)scale=Math.min(scale,max/w);
+    items.push({el,dy,fontSize});
+  }
+  if(title)place(title,LAYOUT.MESSAGE_X+maxWidth/2,LAYOUT.TITLE_SIZE,LAYOUT.TITLE_SIZE,maxWidth,{"text-anchor":"middle","font-weight":700});
+  columns.forEach((col,c)=>{
+    const ys=offsets(col);
+    col.forEach((s,i)=>{if(s!=="")place(s,LAYOUT.MESSAGE_X+c*(colWidth+colGap),bodyTop+ys[i],size,colWidth)});
+  });
+  const top=LAYOUT.MESSAGE_Y-size;
+  items.forEach(({el,dy,fontSize})=>{
+    el.setAttribute("y",top+dy*scale);
+    el.setAttribute("font-size",fontSize*scale);
+  });
+}
 document.fonts.load("300 20px Kalam").finally(()=>{
-  write(MESSAGE,LAYOUT.MESSAGE_X,LAYOUT.MESSAGE_Y,LAYOUT.LINE_SPACING,LAYOUT.FONT_SIZE,LAYOUT.MESSAGE_MAX_WIDTH);
+  if(LAYOUT.AUTO_FIT||TITLE||LAYOUT.COLUMNS===2)writeFitted(MESSAGE,TITLE);
+  else write(MESSAGE,LAYOUT.MESSAGE_X,LAYOUT.MESSAGE_Y,LAYOUT.LINE_SPACING,LAYOUT.FONT_SIZE,LAYOUT.MESSAGE_MAX_WIDTH);
   write(ADDRESS,LAYOUT.ADDRESS_X,LAYOUT.ADDRESS_Y,LAYOUT.ADDRESS_SPACING,LAYOUT.ADDRESS_FONT_SIZE,LAYOUT.ADDRESS_MAX_WIDTH);
 });
 const h=PRINT_WIDTH_MM*0.75, st=document.createElement("style");
