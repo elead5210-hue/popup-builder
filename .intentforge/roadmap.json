@@ -3,7 +3,7 @@
   "project_id": "5c4990de-bbad-4e7d-bcfd-6a08a756d740",
   "nodes": [
     {
-      "roadmap_node_id": "rmn_7ad4d62e6108d5d7eb936d3d",
+      "roadmap_node_id": "rmn_1bbb517f95ed3dac72835a92",
       "project_id": "5c4990de-bbad-4e7d-bcfd-6a08a756d740",
       "parent_roadmap_node_id": null,
       "type": "version",
@@ -19,33 +19,33 @@
       "finalized": true,
       "blocked_by": [],
       "notes": null,
-      "created_at": "2026-12-25T18:18:42.500Z",
-      "updated_at": "2026-12-25T18:18:46.365Z"
+      "created_at": "2026-12-25T18:21:34.585Z",
+      "updated_at": "2026-12-25T18:21:39.389Z"
     },
     {
-      "roadmap_node_id": "rmn_75ecb2c1996bf921a7fc711d",
+      "roadmap_node_id": "rmn_561a5117b7417ac8f0f2cb7e",
       "project_id": "5c4990de-bbad-4e7d-bcfd-6a08a756d740",
-      "parent_roadmap_node_id": "rmn_7ad4d62e6108d5d7eb936d3d",
+      "parent_roadmap_node_id": "rmn_1bbb517f95ed3dac72835a92",
       "type": "goal",
       "depth": 1,
       "locked": false,
       "status": "not_started",
       "order": 0,
       "feature_id": null,
-      "title": "Add Paul's poem to Mia's card",
-      "summary": "Replace the placeholder lines in the existing MIA_FROM_PAUL card with Paul's exact poem, \"My Beautiful Mia\" (from \"Remember Hillcrest, those Covid days\" to \"I'm so proud of you.\"), keeping its stanzas and bold closing phrase, without showing the Markdown markers or trailing backslashes.",
+      "title": "Add Shelley's message to MIA_FROM_PAUL",
+      "summary": "Add Shelley's exact poem \"My Forever Promise\" (from \"A little ring, a promise true\" to \"you're my forever thing. ❤️\") to the MIA_FROM_PAUL card without removing Paul's poem, as requested. A separate MIA_FROM_SHELLEY card with this title already has placeholder lines, so confirm that MIA_FROM_PAUL is the intended place.",
       "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
-      "created_at": "2026-12-25T18:18:42.629Z",
-      "updated_at": "2026-12-25T18:19:05.569Z"
+      "created_at": "2026-12-25T18:21:34.776Z",
+      "updated_at": "2026-12-25T18:22:13.887Z"
     },
     {
-      "roadmap_node_id": "rmn_e4181b8052a85775ac2e8526",
+      "roadmap_node_id": "rmn_d6bb184fbe6cf67b34dd57fb",
       "project_id": "5c4990de-bbad-4e7d-bcfd-6a08a756d740",
-      "parent_roadmap_node_id": "rmn_75ecb2c1996bf921a7fc711d",
+      "parent_roadmap_node_id": "rmn_561a5117b7417ac8f0f2cb7e",
       "type": "task",
       "depth": 2,
       "locked": false,
@@ -53,14 +53,14 @@
       "order": 0,
       "feature_id": null,
       "title": "index.html",
-      "summary": "In MIA_FROM_PAUL, replace the two placeholder lines and the NOT FINISHED comment with Paul's exact poem, keeping its stanza breaks and bold closing phrase and removing the Markdown heading markers and trailing backslashes.",
-      "detail": "{\"action\":\"modify\",\"description\":\"In MIA_FROM_PAUL, replace the two placeholder lines and the NOT FINISHED comment with Paul's exact poem, keeping its stanza breaks and bold closing phrase and removing the Markdown heading markers and trailing backslashes.\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":false,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "summary": "Add Shelley's exact poem \"My Forever Promise\", including the heart, to MIA_FROM_PAUL after Paul's poem (kept intact) as a separately headed section, and adjust the layout to fit both, leaving MIA_FROM_SHELLEY unchanged; if Shelley's poem was meant for MIA_FROM_SHELLEY, change the target before applying.",
+      "detail": "{\"action\":\"modify\",\"description\":\"Add Shelley's exact poem \\\"My Forever Promise\\\", including the heart, to MIA_FROM_PAUL after Paul's poem (kept intact) as a separately headed section, and adjust the layout to fit both, leaving MIA_FROM_SHELLEY unchanged; if Shelley's poem was meant for MIA_FROM_SHELLEY, change the target before applying.\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":false,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
-      "created_at": "2026-12-25T18:19:05.557Z",
-      "updated_at": "2026-12-25T18:19:05.557Z"
+      "created_at": "2026-12-25T18:22:13.872Z",
+      "updated_at": "2026-12-25T18:22:13.872Z"
     }
   ]
 }
