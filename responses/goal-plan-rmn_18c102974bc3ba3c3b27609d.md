@@ -1,0 +1,1 @@
+{"tasks":[{"path":"index.html","action":"modify","description":"In the DAN entry's LAYOUT, add MESSAGE_X and MESSAGE_MAX_WIDTH overrides that shift the message right while keeping it within the 864px portrait card, leaving other cards unchanged.","needsFileContent":true,"needsMetadata":false,"confident":true}]}
