@@ -124,7 +124,7 @@ const RECIPIENTS = {
       "2026"
     ],
     ADDRESS: ["Dan"],
-    LAYOUT: { AUTO_FIT: true, MESSAGE_X: 160, MESSAGE_MAX_WIDTH: 660 }  // raise MESSAGE_X to move the text further right
+    LAYOUT: { AUTO_FIT: true, CENTER: true, MESSAGE_X: 160, MESSAGE_MAX_WIDTH: 660 }  // raise MESSAGE_X to move the text further right
   }
 }    // name on the right side of the card
 
@@ -168,7 +168,8 @@ const DEFAULT_LAYOUT = {
   COLUMNS: 1,                          // 1 or 2
   COLUMN_GAP: 30,
   TITLE_SIZE: 32,
-  STANZA_GAP: 0.6                      // height of a stanza break, in lines
+  STANZA_GAP: 0.6,                     // height of a stanza break, in lines
+  CENTER: false                        // middle-align each line (needs AUTO_FIT, a TITLE or COLUMNS: 2)
 };
 // Portrait cards: add PORTRAIT: true to a RECIPIENTS entry. The card becomes 864 x 1152
 // and these values replace the matching defaults above.
@@ -254,7 +255,8 @@ function writeFitted(lines,title){
   if(title)place(title,LAYOUT.MESSAGE_X+maxWidth/2,LAYOUT.TITLE_SIZE,LAYOUT.TITLE_SIZE,maxWidth,{"text-anchor":"middle","font-weight":700});
   columns.forEach((col,c)=>{
     const ys=offsets(col);
-    col.forEach((s,i)=>{if(s!=="")place(s,LAYOUT.MESSAGE_X+c*(colWidth+colGap),bodyTop+ys[i],size,colWidth)});
+    const x=LAYOUT.MESSAGE_X+c*(colWidth+colGap)+(LAYOUT.CENTER?colWidth/2:0);
+    col.forEach((s,i)=>{if(s!=="")place(s,x,bodyTop+ys[i],size,colWidth,LAYOUT.CENTER?{"text-anchor":"middle"}:{})});
   });
   const top=LAYOUT.MESSAGE_Y-size;
   items.forEach(({el,dy,fontSize})=>{

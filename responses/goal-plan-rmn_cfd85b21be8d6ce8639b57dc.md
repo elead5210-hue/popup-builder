@@ -1,0 +1,1 @@
+{"tasks":[{"path":"index.html","action":"modify","description":"Add a per-card CENTER layout option (default false) that middle-aligns each message line within the message box in the auto-fit drawing, and enable it in DAN's LAYOUT, leaving other cards unchanged.","needsFileContent":true,"needsMetadata":false,"confident":true}]}
