@@ -94,13 +94,13 @@
       "feature_id": null,
       "title": "Add Shelley's card for Mia",
       "summary": "Add a separate entry such as MIA_FROM_SHELLEY with the title \"My Forever Promise\" and Shelley's exact poem, including the heart, leaving the existing SHELLEY card (which is addressed to Shelley) untouched. Tune its layout and use the same assumed Mia background image.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-25T18:02:19.008Z",
-      "updated_at": "2026-12-25T18:02:19.008Z"
+      "updated_at": "2026-12-25T18:08:29.074Z"
     },
     {
       "roadmap_node_id": "rmn_6a8c506eb86da652aede658f",
@@ -149,7 +149,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "index.html",
@@ -160,7 +160,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-25T18:07:53.839Z",
-      "updated_at": "2026-12-25T18:07:53.839Z"
+      "updated_at": "2026-12-25T18:08:13.277Z"
+    },
+    {
+      "roadmap_node_id": "rmn_169ce4dc9bbb20a4bb2ba0ff",
+      "project_id": "5c4990de-bbad-4e7d-bcfd-6a08a756d740",
+      "parent_roadmap_node_id": "rmn_24b01aeb04b5e043a58b7279",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "index.html",
+      "summary": "Add a MIA_FROM_SHELLEY entry titled \"My Forever Promise\" using card-mia.jpeg with a fitted layout, leaving SHELLEY untouched. Needs from you: Shelley's exact poem including the heart (paste it with the file task), card-mia.jpeg, and Paul's poem, which is still a placeholder.",
+      "detail": "{\"action\":\"modify\",\"description\":\"Add a MIA_FROM_SHELLEY entry titled \\\"My Forever Promise\\\" using card-mia.jpeg with a fitted layout, leaving SHELLEY untouched. Needs from you: Shelley's exact poem including the heart (paste it with the file task), card-mia.jpeg, and Paul's poem, which is still a placeholder.\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-25T18:08:29.060Z",
+      "updated_at": "2026-12-25T18:08:29.060Z"
     }
   ]
 }
