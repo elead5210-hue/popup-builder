@@ -72,17 +72,22 @@ const ADDRESS =    RECIPIENTS[RECIPIENT].ADDRESS;
 // const ADDRESS = ["Luke"];              // up to 4 lines on the right
 
 /* ========== LAYOUT (units = pixels on a 1152 x 864 card) ========== */
-const FONT_SIZE = 23;
 const TEXT_COLOR = "#1f3a44";
-const MESSAGE_X = 174;                 // left edge of message
-const MESSAGE_Y = 346;                 // baseline of first line
-const LINE_SPACING = 40.3;
-const MESSAGE_MAX_WIDTH = 508;         // longer lines shrink to fit
-const ADDRESS_X = 772;
-const ADDRESS_Y = 468;
-const ADDRESS_SPACING = 41;
-const ADDRESS_FONT_SIZE = 28;
-const ADDRESS_MAX_WIDTH = 215;
+const DEFAULT_LAYOUT = {
+  FONT_SIZE: 23,
+  MESSAGE_X: 174,                      // left edge of message
+  MESSAGE_Y: 346,                      // baseline of first line
+  LINE_SPACING: 40.3,
+  MESSAGE_MAX_WIDTH: 508,              // longer lines shrink to fit
+  ADDRESS_X: 772,
+  ADDRESS_Y: 468,
+  ADDRESS_SPACING: 41,
+  ADDRESS_FONT_SIZE: 28,
+  ADDRESS_MAX_WIDTH: 215
+};
+// To change the layout of one card, add a LAYOUT object to its RECIPIENTS entry
+// with only the values that differ, e.g.  LAYOUT: { MESSAGE_Y: 300, FONT_SIZE: 20 }
+const LAYOUT = { ...DEFAULT_LAYOUT, ...RECIPIENTS[RECIPIENT].LAYOUT };
  
 /* ========== PRINT ========== */
 const PRINT_WIDTH_MM = 140;            // height follows at 4:3 (140 x 105 mm)
@@ -109,8 +114,8 @@ function write(lines,x,y,gap,size,max){
   });
 }
 document.fonts.load("300 20px Kalam").finally(()=>{
-  write(MESSAGE,MESSAGE_X,MESSAGE_Y,LINE_SPACING,FONT_SIZE,MESSAGE_MAX_WIDTH);
-  write(ADDRESS,ADDRESS_X,ADDRESS_Y,ADDRESS_SPACING,ADDRESS_FONT_SIZE,ADDRESS_MAX_WIDTH);
+  write(MESSAGE,LAYOUT.MESSAGE_X,LAYOUT.MESSAGE_Y,LAYOUT.LINE_SPACING,LAYOUT.FONT_SIZE,LAYOUT.MESSAGE_MAX_WIDTH);
+  write(ADDRESS,LAYOUT.ADDRESS_X,LAYOUT.ADDRESS_Y,LAYOUT.ADDRESS_SPACING,LAYOUT.ADDRESS_FONT_SIZE,LAYOUT.ADDRESS_MAX_WIDTH);
 });
 const h=PRINT_WIDTH_MM*0.75, st=document.createElement("style");
 st.textContent=`@page{size:${PRINT_WIDTH_MM}mm ${h}mm;margin:0}@media print{body{background:none}svg{width:${PRINT_WIDTH_MM}mm;height:${h}mm}}`;
