@@ -54,13 +54,13 @@
       "feature_id": null,
       "title": "Add Dan's card",
       "summary": "In index.html, add a DAN entry using the portrait option (assumed) and card-dan.jpeg (image still to be supplied), with the exact supplied text from \"Some chase the waves, some chase the fish,\" through \"Paul & Shelley\" and \"2026\", including emojis, with auto-fit so it all fits. Depends on the portrait option.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-25T20:28:05.319Z",
-      "updated_at": "2026-12-25T20:28:05.319Z"
+      "updated_at": "2026-12-25T20:29:38.518Z"
     },
     {
       "roadmap_node_id": "rmn_3b7f53a0a0e666f97a7243e7",
@@ -69,7 +69,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "index.html",
@@ -80,7 +80,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-25T20:28:57.772Z",
-      "updated_at": "2026-12-25T20:28:57.772Z"
+      "updated_at": "2026-12-25T20:29:21.268Z"
+    },
+    {
+      "roadmap_node_id": "rmn_c0ad2448ce82c5fa39c3c089",
+      "project_id": "5c4990de-bbad-4e7d-bcfd-6a08a756d740",
+      "parent_roadmap_node_id": "rmn_aaf311c192913c1a4308e31c",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "index.html",
+      "summary": "Add a DAN entry to RECIPIENTS with PORTRAIT: true (assumed), BG_IMAGE card-dan.jpeg (to be supplied beside index.html), ADDRESS [\"Dan\"], LAYOUT AUTO_FIT, and the exact supplied poem as MESSAGE, including emojis, sign-off and 2026.",
+      "detail": "{\"action\":\"modify\",\"description\":\"Add a DAN entry to RECIPIENTS with PORTRAIT: true (assumed), BG_IMAGE card-dan.jpeg (to be supplied beside index.html), ADDRESS [\\\"Dan\\\"], LAYOUT AUTO_FIT, and the exact supplied poem as MESSAGE, including emojis, sign-off and 2026.\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-25T20:29:38.502Z",
+      "updated_at": "2026-12-25T20:29:38.502Z"
     }
   ]
 }

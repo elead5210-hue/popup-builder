@@ -1,0 +1,1 @@
+{"tasks":[{"path":"index.html","action":"modify","description":"Add a DAN entry to RECIPIENTS with PORTRAIT: true (assumed), BG_IMAGE card-dan.jpeg (to be supplied beside index.html), ADDRESS [\"Dan\"], LAYOUT AUTO_FIT, and the exact supplied poem as MESSAGE, including emojis, sign-off and 2026.","needsFileContent":true,"needsMetadata":false,"confident":true}]}
