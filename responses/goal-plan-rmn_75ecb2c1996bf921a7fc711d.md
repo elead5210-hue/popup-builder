@@ -1,0 +1,1 @@
+{"tasks":[{"path":"index.html","action":"modify","description":"In MIA_FROM_PAUL, replace the two placeholder lines and the NOT FINISHED comment with Paul's exact poem, keeping its stanza breaks and bold closing phrase and removing the Markdown heading markers and trailing backslashes.","needsFileContent":true,"needsMetadata":false,"confident":false}]}
